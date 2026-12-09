@@ -684,6 +684,20 @@
     filter: invert(0.85);
 }
 
+/* sub-toolbar icons at 24px like the main tools (Kekule sizes them 21px
+   for its original 21px images) */
+.molecule-editor .K-Chem-InnerToolbar.K-Chem-Composer-Assoc-Toolbar .K-Pri-Glyph-Content {
+    width: 24px;
+    height: 24px;
+}
+
+/* sub-toolbar and zoom buttons sized like the main tools (Kekule fixes
+   them at 32px tall and gives the zoom buttons less padding) */
+.molecule-editor .K-Chem-Composer :is(.K-Chem-Composer-Assoc-Toolbar, .K-Chem-Composer-Zoom-Toolbar) .K-Button {
+    height: auto;
+    padding: .4em .6em;
+}
+
 /* replaced Kekule icons:
    - Tabler from the Iconify API
    - custom icons in Tabler's style (2px stroke) from assets/icons */
