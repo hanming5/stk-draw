@@ -711,7 +711,14 @@
     .K-Chem-RepositoryStructureFragmentIaController-CyclopentaneHaworth1,
     .K-Chem-RepositoryStructureFragmentIaController-CyclohexaneHaworth1,
     .K-Chem-RepositoryStructureFragmentIaController-CyclohexaneChair1,
-    .K-Chem-RepositoryStructureFragmentIaController-CyclohexaneChair2
+    .K-Chem-RepositoryStructureFragmentIaController-CyclohexaneChair2,
+    .K-Chem-MolBondIaController-Single, .K-Chem-MolBondIaController-Double,
+    .K-Chem-MolBondIaController-Triple, .K-Chem-MolBondIaController-WedgeUp,
+    .K-Chem-MolBondIaController-WedgeDown, .K-Chem-MolFlexChainIaController,
+    .K-Chem-TrackInputIaController,
+    .K-Chem-RepositoryStructureFragmentIaController-Fischer1,
+    .K-Chem-RepositoryStructureFragmentIaController-SawhorseStaggered,
+    .K-Chem-RepositoryStructureFragmentIaController-SawhorseEclipsed
 ) > .K-Pri-Glyph-Content {
     background-image: none !important;
     background-color: currentColor;
@@ -768,6 +775,18 @@
 .K-Chem-RepositoryStructureFragmentIaController-CyclohexaneHaworth1 { --k-icon: url(icons/ring-cyclohexane-haworth.svg); }
 .K-Chem-RepositoryStructureFragmentIaController-CyclohexaneChair1 { --k-icon: url(icons/ring-cyclohexane-chair-1.svg); }
 .K-Chem-RepositoryStructureFragmentIaController-CyclohexaneChair2 { --k-icon: url(icons/ring-cyclohexane-chair-2.svg); }
+
+/* bond sub-toolbar */
+.K-Chem-MolBondIaController-Single { --k-icon: url(icons/bond-single.svg); }
+.K-Chem-MolBondIaController-Double { --k-icon: url(icons/bond-double.svg); }
+.K-Chem-MolBondIaController-Triple { --k-icon: url(icons/bond-triple.svg); }
+.K-Chem-MolBondIaController-WedgeUp { --k-icon: url(icons/bond-wedge-up.svg); }
+.K-Chem-MolBondIaController-WedgeDown { --k-icon: url(icons/bond-wedge-down.svg); }
+.K-Chem-MolFlexChainIaController { --k-icon: url(icons/bond-flex-chain.svg); }
+.K-Chem-TrackInputIaController { --k-icon: url(https://api.iconify.design/tabler/writing.svg); }
+.K-Chem-RepositoryStructureFragmentIaController-Fischer1 { --k-icon: url(https://api.iconify.design/tabler/plus.svg); }
+.K-Chem-RepositoryStructureFragmentIaController-SawhorseStaggered { --k-icon: url(icons/bond-sawhorse-staggered.svg); }
+.K-Chem-RepositoryStructureFragmentIaController-SawhorseEclipsed { --k-icon: url(icons/bond-sawhorse-eclipsed.svg); }
 
 /* charge button while one atom is selected
    with no charge (marked by assets/molecule_editor.js), the charge tool's icon instead of "+/-" text */
