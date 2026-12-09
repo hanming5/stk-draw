@@ -113,7 +113,7 @@ bb_menu = html.Div(
                 ),
             ],
             gap="sm",
-            justify="center",
+            justify="flex-start",
             mb="xs",
             className="menu-row",
         ),
