@@ -726,10 +726,10 @@
 .K-Chem-MolNodeChargeIaController { --k-icon: url(https://api.iconify.design/tabler/plus-minus.svg); }
 
 /* select sub-toolbar */
-.K-Chem-SelectIaController-Marquee { --k-icon: url(https://api.iconify.design/tabler/marquee-2.svg); }
-.K-Chem-SelectIaController-Lasso { --k-icon: url(https://api.iconify.design/tabler/lasso.svg); }
-.K-Chem-SelectIaController-Brush { --k-icon: url(https://api.iconify.design/tabler/brush.svg); }
-.K-Chem-SelectIaController-Ancestor { --k-icon: url(icons/iconoven-molecule.svg); }
+.K-Chem-SelectIaController-Marquee { --k-icon: url(icons/select-marquee.svg); }
+.K-Chem-SelectIaController-Lasso { --k-icon: url(icons/select-lasso.svg); }
+.K-Chem-SelectIaController-Brush { --k-icon: url(icons/select-brush.svg); }
+.K-Chem-SelectIaController-Ancestor { --k-icon: url(icons/select-molecule.svg); }
 .K-Chem-ClientDragScrollIaController { --k-icon: url(https://api.iconify.design/tabler/hand-stop.svg); }
 .K-Chem-Toggle-Select-State { --k-icon: url(https://api.iconify.design/tabler/layers-selected.svg); }
 
