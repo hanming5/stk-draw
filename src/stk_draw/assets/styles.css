@@ -700,7 +700,11 @@
     .K-Chem-MolNodeChargeIaController-Positive,
     .K-Chem-MolNodeChargeIaController-Negative,
     .K-Chem-MolNodeChargeIaController-ElectronicBiasPositive,
-    .K-Chem-MolNodeChargeIaController-ElectronicBiasNegative
+    .K-Chem-MolNodeChargeIaController-ElectronicBiasNegative,
+    .K-Chem-MolNodeChargeIaController-Singlet,
+    .K-Chem-MolNodeChargeIaController-Triplet,
+    .K-Chem-MolNodeChargeIaController-Doublet,
+    .K-Chem-AttachedMarkerIaController-LonePair
 ) > .K-Pri-Glyph-Content {
     background-image: none !important;
     background-color: currentColor;
@@ -741,6 +745,10 @@
 .K-Chem-MolNodeChargeIaController-Negative { --k-icon: url(https://api.iconify.design/tabler/circle-minus.svg); }
 .K-Chem-MolNodeChargeIaController-ElectronicBiasPositive { --k-icon: url(icons/charge-partial-positive.svg); }
 .K-Chem-MolNodeChargeIaController-ElectronicBiasNegative { --k-icon: url(icons/charge-partial-negative.svg); }
+.K-Chem-MolNodeChargeIaController-Singlet { --k-icon: url(icons/radical-singlet.svg); }
+.K-Chem-MolNodeChargeIaController-Triplet { --k-icon: url(icons/radical-triplet.svg); }
+.K-Chem-MolNodeChargeIaController-Doublet { --k-icon: url(icons/radical-doublet.svg); }
+.K-Chem-AttachedMarkerIaController-LonePair { --k-icon: url(icons/lone-pair.svg); }
 
 /* charge button while one atom is selected
    with no charge (marked by assets/molecule_editor.js), the charge tool's icon instead of "+/-" text */
