@@ -728,7 +728,7 @@
 .K-Chem-BasicMolEraserIaController { --k-icon: url(https://api.iconify.design/tabler/eraser.svg); }
 .K-Chem-MolBondIaController { --k-icon: url(https://api.iconify.design/tabler/stroke-straight.svg); }
 .K-Chem-MolAtomIaController { --k-icon: url(https://api.iconify.design/tabler/atom.svg); }
-.K-Chem-MolRingIaController { --k-icon: url(icons/iconoven-benzene-ring.svg); }
+.K-Chem-MolRingIaController { --k-icon: url(icons/ring-aromatic-6.svg); }
 .K-Chem-MolNodeChargeIaController { --k-icon: url(https://api.iconify.design/tabler/plus-minus.svg); }
 
 /* select sub-toolbar */
