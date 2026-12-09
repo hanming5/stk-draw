@@ -698,7 +698,9 @@
     .K-Chem-ClientDragScrollIaController, .K-Chem-Toggle-Select-State,
     .K-Chem-MolNodeChargeIaController-Clear,
     .K-Chem-MolNodeChargeIaController-Positive,
-    .K-Chem-MolNodeChargeIaController-Negative
+    .K-Chem-MolNodeChargeIaController-Negative,
+    .K-Chem-MolNodeChargeIaController-ElectronicBiasPositive,
+    .K-Chem-MolNodeChargeIaController-ElectronicBiasNegative
 ) > .K-Pri-Glyph-Content {
     background-image: none !important;
     background-color: currentColor;
@@ -737,6 +739,8 @@
 .K-Chem-MolNodeChargeIaController-Clear { --k-icon: url(https://api.iconify.design/tabler/circle-off.svg); }
 .K-Chem-MolNodeChargeIaController-Positive { --k-icon: url(https://api.iconify.design/tabler/circle-plus.svg); }
 .K-Chem-MolNodeChargeIaController-Negative { --k-icon: url(https://api.iconify.design/tabler/circle-minus.svg); }
+.K-Chem-MolNodeChargeIaController-ElectronicBiasPositive { --k-icon: url(icons/charge-partial-positive.svg); }
+.K-Chem-MolNodeChargeIaController-ElectronicBiasNegative { --k-icon: url(icons/charge-partial-negative.svg); }
 
 /* charge button while one atom is selected
    with no charge (marked by assets/molecule_editor.js), the charge tool's icon instead of "+/-" text */
