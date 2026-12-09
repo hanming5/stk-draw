@@ -24,6 +24,7 @@ header = dmc.Group(
                     href="/",
                     target="_self",
                     underline="never",
+                    visibleFrom="sm",
                 ),
             ],
             gap="xs",
