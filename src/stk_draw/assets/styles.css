@@ -686,7 +686,7 @@
 
 /* replaced Kekule icons:
    - Tabler from the Iconify API
-   - IconOven from assets/icons (restyled to Tabler's 2px stroke) */
+   - custom icons in Tabler's style (2px stroke) from assets/icons */
 :is(.molecule-editor, .K-Top-Layer) :is(
     .K-Chem-NewDoc, .K-Chem-Undo, .K-Chem-Redo, .K-Chem-Copy, .K-Chem-Cut,
     .K-Chem-Paste, .K-Chem-ZoomIn, .K-Chem-ZoomOut,
@@ -704,7 +704,14 @@
     .K-Chem-MolNodeChargeIaController-Singlet,
     .K-Chem-MolNodeChargeIaController-Triplet,
     .K-Chem-MolNodeChargeIaController-Doublet,
-    .K-Chem-AttachedMarkerIaController-LonePair
+    .K-Chem-AttachedMarkerIaController-LonePair,
+    .K-Chem-MolRingIaController-3, .K-Chem-MolRingIaController-4,
+    .K-Chem-MolRingIaController-5, .K-Chem-MolRingIaController-6,
+    .K-Chem-MolFlexRingIaController, .K-Chem-MolRingIaController-Ar-6,
+    .K-Chem-RepositoryStructureFragmentIaController-CyclopentaneHaworth1,
+    .K-Chem-RepositoryStructureFragmentIaController-CyclohexaneHaworth1,
+    .K-Chem-RepositoryStructureFragmentIaController-CyclohexaneChair1,
+    .K-Chem-RepositoryStructureFragmentIaController-CyclohexaneChair2
 ) > .K-Pri-Glyph-Content {
     background-image: none !important;
     background-color: currentColor;
@@ -749,6 +756,18 @@
 .K-Chem-MolNodeChargeIaController-Triplet { --k-icon: url(icons/radical-triplet.svg); }
 .K-Chem-MolNodeChargeIaController-Doublet { --k-icon: url(icons/radical-doublet.svg); }
 .K-Chem-AttachedMarkerIaController-LonePair { --k-icon: url(icons/lone-pair.svg); }
+
+/* ring sub-toolbar */
+.K-Chem-MolRingIaController-3 { --k-icon: url(https://api.iconify.design/tabler/triangle.svg); }
+.K-Chem-MolRingIaController-4 { --k-icon: url(https://api.iconify.design/tabler/square.svg); }
+.K-Chem-MolRingIaController-5 { --k-icon: url(https://api.iconify.design/tabler/pentagon.svg); }
+.K-Chem-MolRingIaController-6 { --k-icon: url(https://api.iconify.design/tabler/hexagon.svg); }
+.K-Chem-MolFlexRingIaController { --k-icon: url(icons/ring-flex.svg); }
+.K-Chem-MolRingIaController-Ar-6 { --k-icon: url(icons/ring-aromatic-6.svg); }
+.K-Chem-RepositoryStructureFragmentIaController-CyclopentaneHaworth1 { --k-icon: url(icons/ring-cyclopentane-haworth.svg); }
+.K-Chem-RepositoryStructureFragmentIaController-CyclohexaneHaworth1 { --k-icon: url(icons/ring-cyclohexane-haworth.svg); }
+.K-Chem-RepositoryStructureFragmentIaController-CyclohexaneChair1 { --k-icon: url(icons/ring-cyclohexane-chair-1.svg); }
+.K-Chem-RepositoryStructureFragmentIaController-CyclohexaneChair2 { --k-icon: url(icons/ring-cyclohexane-chair-2.svg); }
 
 /* charge button while one atom is selected
    with no charge (marked by assets/molecule_editor.js), the charge tool's icon instead of "+/-" text */
