@@ -125,6 +125,11 @@ graph_view_dropdown = dmc.Menu(
                                     id="graph-vertex-colors-modal-button",
                                     n_clicks=0,
                                 ),
+                                dmc.MenuItem(
+                                    "Set building block assignment colors",
+                                    id="graph-bb-assignment-colors-modal-button",
+                                    n_clicks=0,
+                                ),
                             ]
                         ),
                     ],
@@ -220,6 +225,18 @@ graph_vertex_settings_popover = dmc.Popover(
 )
 
 
+graph_color_mode_control = dmc.SegmentedControl(
+    id="graph-color-mode-control",
+    data=[
+        {"label": "Vertex type", "value": "1"},
+        {"label": "Building block assignment", "value": "2"},
+    ],
+    value="1",
+    fullWidth=True,
+    color="var(--mantine-primary-color-filled)",
+)
+
+
 graph_menu = html.Div(
     [
         dmc.Group(
@@ -296,6 +313,7 @@ graph_menu = html.Div(
                     position="top",
                     withArrow=True,
                 ),
+                graph_color_mode_control,
             ],
             gap="sm",
             justify="center",
