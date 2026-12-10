@@ -8,12 +8,16 @@ Callbacks for rendering the topology graph view.
 
 from dash import (
     callback,
+    ctx,
     Input,
     Output,
     State,
     no_update,
 )
+from dash.exceptions import PreventUpdate
 from topology_graph.topology_graph import TopologyGraph
+from stk_utils.building_blocks import bb_colors
+from settings.config import COLOR_MODE_BB
 from mesh_states.topology_graph import (
     edge_n_lines,
     edges_mesh_state,
@@ -36,12 +40,41 @@ import time
     Input("graph-tube-radius", "data"),
     Input("graph-sphere-radius", "data"),
     Input("graph-view-settled", "data"),
+    Input("graph-color-mode-control", "value"),
+    Input("bbs", "data"),
+    Input("bb-colors", "data"),
+    Input("bb-unassigned-color", "data"),
 )
-def render_graph(graph_data, tube_radius, sphere_radius, vtk_settled):
+def render_graph(
+    graph_data,
+    tube_radius,
+    sphere_radius,
+    vtk_settled,
+    color_mode,
+    bb_data,
+    color_data,
+    unassigned_color,
+):
+    color_only = ctx.triggered_id in (
+        "graph-color-mode-control",
+        "bbs",
+        "bb-colors",
+        "bb-unassigned-color",
+    )
+    if color_only and ctx.triggered_id != "graph-color-mode-control" and color_mode != COLOR_MODE_BB:
+        # Building block changes don't change the vertex type colors
+        raise PreventUpdate
     graph = TopologyGraph.from_dict(graph_data)
+    colors = (
+        bb_colors(bb_data, color_data, unassigned_color)
+        if color_mode == COLOR_MODE_BB
+        else None
+    )
     return (
-        edges_mesh_state(graph, tube_radius, sphere_radius),
-        vertices_mesh_state(graph, sphere_radius),
+        # Recoloring leaves the edges alone, so the camera is not reset
+        # (see reset_graph_camera_rendered)
+        no_update if color_only else edges_mesh_state(graph, tube_radius, sphere_radius),
+        vertices_mesh_state(graph, sphere_radius, colors),
         False,
     )
 
@@ -111,6 +144,9 @@ def render_selected_edges(selected_edges, tube_radius, sphere_radius, graph_data
 )
 def reset_graph_camera_rendered(edges_mesh_state, vertices_mesh_state, drag):
     if drag and drag["dragging"]:
+        return no_update
+    if "graph-edges-mesh.state" not in ctx.triggered_prop_ids:
+        # Only the vertex colors changed
         return no_update
     return time.time()
 

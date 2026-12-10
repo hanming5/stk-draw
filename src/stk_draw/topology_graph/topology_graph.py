@@ -5,19 +5,7 @@ import numpy as np
 from topology_types.registry import TOPOLOGY_TYPES
 from topology_graph.edge import Edge
 from topology_graph.vertex import Vertex
-
-DEFAULT_PALETTE = (
-    (31, 119, 180),
-    (255, 127, 14),
-    (44, 160, 44),
-    (214, 39, 40),
-    (148, 103, 189),
-    (140, 86, 75),
-    (227, 119, 194),
-    (127, 127, 127),
-    (188, 189, 34),
-    (23, 190, 207),
-)
+from settings.config import DEFAULT_PALETTE, UNASSIGNED_COLOR
 
 
 class TopologyGraph:
@@ -427,9 +415,18 @@ class TopologyGraph:
 
     def get_vertex_info(
         self,
+        bb_colors: dict[str, abc.Sequence[int]] | None = None,
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
         """
         Get vertex information in tuple of arrays.
+
+        Parameters:
+            bb_colors:
+                If given, vertices are colored by their assigned building
+                block (building block name -> color). Unassigned vertices (or
+                those assigned a building block without a color) are the
+                color under the key None, or UNASSIGNED_COLOR if there is none.
+                Otherwise vertices are colored by type.
 
         Returns:
             A tuple of arrays for the vertex ids, positions, types, and colors.
@@ -442,7 +439,11 @@ class TopologyGraph:
             ids.append(vertex_id)
             positions.append(vertex.position)
             types.append(vertex.type)
-            colors.append(self._ensure_vertex_type_color(vertex.type))
+            if bb_colors is None:
+                colors.append(self._ensure_vertex_type_color(vertex.type))
+            else:
+                unassigned = bb_colors.get(None, UNASSIGNED_COLOR)
+                colors.append(bb_colors.get(vertex.building_block, unassigned))
         return (
             np.array(ids),
             np.array(positions).reshape(-1, 3),
@@ -471,14 +472,23 @@ class TopologyGraph:
         connections = [num for _, num in edges]
         return (np.array(vertex_ids).reshape(-1, 2), np.array(connections))
 
-    def get_pyvista_info(self) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    def get_pyvista_info(
+        self,
+        bb_colors: dict[str, abc.Sequence[int]] | None = None,
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         """
         Get points, lines, and colors for a PyVista PolyData object.
+
+        Parameters:
+            bb_colors:
+                See get_vertex_info.
 
         Returns:
             A tuple of arrays for the vertex positions (points), vertex indices of the edges (adjusted for removed vertices and with a 2 before each vertex pair; lines), and vertex colors.
         """
-        vertex_ids, vertex_positions, _, vertex_colors = self.get_vertex_info()
+        vertex_ids, vertex_positions, _, vertex_colors = self.get_vertex_info(
+            bb_colors
+        )
         edge_vertex_ids, _ = self.get_edge_info()
 
         # Map vertex ids -> row indices in vertex_positions

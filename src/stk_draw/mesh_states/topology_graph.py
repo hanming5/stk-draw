@@ -23,11 +23,14 @@ DASH_LENGTH = 3
 DASH_GAP = 1
 
 
-def build_lines(graph):
+def build_lines(graph, bb_colors=None):
     """
     Build base PyVista PolyData object.
+
+    bb_colors (building block name -> color) colors the vertices by building
+    block instead of by type (see TopologyGraph.get_vertex_info).
     """
-    vertex_positions, edges, vertex_colors = graph.get_pyvista_info()
+    vertex_positions, edges, vertex_colors = graph.get_pyvista_info(bb_colors)
     lines = pv.PolyData(
         vertex_positions,
         lines=edges,
@@ -137,11 +140,13 @@ def edges_mesh_state(graph, tube_radius, sphere_radius):
     return to_mesh_state(edges)
 
 
-def vertices_mesh_state(graph, sphere_radius):
+def vertices_mesh_state(graph, sphere_radius, bb_colors=None):
     """
     Create mesh state for spheres at the vertices.
+
+    bb_colors: see build_lines.
     """
-    lines = build_lines(graph)
+    lines = build_lines(graph, bb_colors)
     if lines.n_points == 0:
         return EMPTY_COLORED_MESH_STATE
     vertices = lines.glyph(

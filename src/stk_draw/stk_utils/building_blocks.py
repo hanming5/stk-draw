@@ -12,6 +12,11 @@ Building blocks are assigned to vertices on the graph itself.
 Each graph vertex has ``"building_block"``, the name of its building
 block (None if unassigned).
 
+Building block colors (for coloring graph vertices by building block) are in
+the separate "bb-colors" store (name -> [r, g, b]), and the color of
+unassigned vertices in the "bb-unassigned-color" store, so changing a color
+does not rebuild the molecule. See bb_colors.
+
 If no vertex is assigned, stk assigns the active building blocks to vertices by
 their order in the list. Otherwise every vertex must be assigned, and
 building blocks not assigned to any vertex are not used.
@@ -20,6 +25,7 @@ building blocks not assigned to any vertex are not used.
 import stk
 
 from stk_utils.stk_dict import mol_from_dict
+from settings.config import DEFAULT_PALETTE, UNASSIGNED_COLOR
 
 
 def bbs_from_data(
@@ -100,3 +106,31 @@ def unique_bb_name(bb_data: list[dict], base: str = "bb") -> str:
     while f"{base}{i}" in names:
         i += 1
     return f"{base}{i}"
+
+
+def bb_colors(
+    bb_data: list[dict],
+    color_data: dict | None,
+    unassigned_color: list[int] | None = None,
+) -> dict[str | None, list[int]]:
+    """
+    Get the color of each building block (name -> [r, g, b]), and of
+    unassigned vertices under the key None (a vertex's "building_block" when
+    it is unassigned).
+
+    Colors set by the user are in the "bb-colors" store (name -> color) and the
+    "bb-unassigned-color" store. Building blocks without one use the default
+    palette from the bottom up by their position in the list, and unassigned
+    vertices UNASSIGNED_COLOR.
+    """
+    color_data = color_data or {}
+    colors = {
+        bb["name"]: list(
+            color_data.get(bb["name"])
+            # Bottom to top, to differ from the vertex type colors
+            or DEFAULT_PALETTE[::-1][i % len(DEFAULT_PALETTE)]
+        )
+        for i, bb in enumerate(bb_data or [])
+    }
+    colors[None] = list(unassigned_color or UNASSIGNED_COLOR)
+    return colors

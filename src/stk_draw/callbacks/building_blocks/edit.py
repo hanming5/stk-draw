@@ -79,6 +79,23 @@ def reassign_vertices(graph_data: dict, old_name: str, new_name: str | None):
     return graph_patch if changed else no_update
 
 
+def rename_color(color_data: dict | None, old_name: str, new_name: str | None):
+    """
+    Move the building block's color set by the user (the "bb-colors" store)
+    from old_name to new_name (None to remove it).
+
+    Returns:
+        The "bb-colors" Patch (no_update if old_name has no color set).
+    """
+    if not color_data or old_name not in color_data:
+        return no_update
+    colors_patch = Patch()
+    del colors_patch[old_name]
+    if new_name is not None:
+        colors_patch[new_name] = color_data[old_name]
+    return colors_patch
+
+
 def reassign_stashed_vertices(graphs: dict, old_name: str, new_name: str | None):
     """
     reassign_vertices for the other topology types' graphs (the "graphs"
@@ -102,15 +119,17 @@ def reassign_stashed_vertices(graphs: dict, old_name: str, new_name: str | None)
     Output("graph", "data", allow_duplicate=True),
     Output("graphs", "data", allow_duplicate=True),
     Output("bb-selected", "data", allow_duplicate=True),
+    Output("bb-colors", "data", allow_duplicate=True),
     Output("notifications", "sendNotifications", allow_duplicate=True),
     Input("bb-delete-button", "n_clicks"),
     State("bb-selected", "data"),
     State("bbs", "data"),
     State("graph", "data"),
     State("graphs", "data"),
+    State("bb-colors", "data"),
     prevent_initial_call=True,
 )
-def delete_bb(n_clicks, selected_bb, bb_data, graph_data, graphs):
+def delete_bb(n_clicks, selected_bb, bb_data, graph_data, graphs, color_data):
     name = bb_data[int(selected_bb)]["name"]
     bb_patch = Patch()
     del bb_patch[int(selected_bb)]
@@ -119,6 +138,8 @@ def delete_bb(n_clicks, selected_bb, bb_data, graph_data, graphs):
         reassign_vertices(graph_data, name, None),
         reassign_stashed_vertices(graphs, name, None),
         None,
+        # A new building block with the same name gets a default color
+        rename_color(color_data, name, None),
         notify(f"Deleted building block {name}", "success", duration=3000),
     )
 
@@ -129,15 +150,17 @@ def delete_bb(n_clicks, selected_bb, bb_data, graph_data, graphs):
     Output("graph", "data", allow_duplicate=True),
     Output("graphs", "data", allow_duplicate=True),
     Output("bb-name-input", "value", allow_duplicate=True),
+    Output("bb-colors", "data", allow_duplicate=True),
     Output("notifications", "sendNotifications", allow_duplicate=True),
     Input("bb-name-input", "value"),
     State("bb-selected", "data"),
     State("bbs", "data"),
     State("graph", "data"),
     State("graphs", "data"),
+    State("bb-colors", "data"),
     prevent_initial_call=True,
 )
-def save_bb_name(name, selected_bb, bb_data, graph_data, graphs):
+def save_bb_name(name, selected_bb, bb_data, graph_data, graphs, color_data):
     if not selected_bb:
         raise PreventUpdate
     i = int(selected_bb)
@@ -145,10 +168,10 @@ def save_bb_name(name, selected_bb, bb_data, graph_data, graphs):
     if name == old_name:
         raise PreventUpdate  # set from the building block, not changed by the user
     if not name:
-        return no_update, no_update, no_update, old_name, notify("Building block name cannot be empty", "warning", duration=4000)
+        return no_update, no_update, no_update, old_name, no_update, notify("Building block name cannot be empty", "warning", duration=4000)
     if name in [bb["name"] for bb in bb_data]:
         # names must be unique
-        return no_update, no_update, no_update, old_name, notify(f"Building block {name} already exists", "warning", duration=4000)
+        return no_update, no_update, no_update, old_name, no_update, notify(f"Building block {name} already exists", "warning", duration=4000)
     bb_patch = Patch()
     bb_patch[i]["name"] = name
     return (
@@ -156,6 +179,7 @@ def save_bb_name(name, selected_bb, bb_data, graph_data, graphs):
         reassign_vertices(graph_data, old_name, name),
         reassign_stashed_vertices(graphs, old_name, name),
         no_update,
+        rename_color(color_data, old_name, name),
         notify(f"Renamed building block {old_name} to {name}", "success", duration=3000),
     )
 

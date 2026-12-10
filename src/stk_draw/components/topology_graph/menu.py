@@ -13,7 +13,9 @@ from components.topology_graph.modals import (
     graph_stk_code_modal,
     graph_stk_graph_modal,
     graph_vertex_colors_modal,
+    graph_bb_colors_modal,
 )
+from settings.config import COLOR_MODE_VERTEX_TYPE, COLOR_MODE_BB
 
 
 def graph_upload(index, children, **kwargs):
@@ -228,10 +230,10 @@ graph_vertex_settings_popover = dmc.Popover(
 graph_color_mode_control = dmc.SegmentedControl(
     id="graph-color-mode-control",
     data=[
-        {"label": "Vertex type", "value": "1"},
-        {"label": "Building block assignment", "value": "2"},
+        {"label": "Vertex type", "value": COLOR_MODE_VERTEX_TYPE},
+        {"label": "Building block", "value": COLOR_MODE_BB},
     ],
-    value="1",
+    value=COLOR_MODE_VERTEX_TYPE,
     fullWidth=True,
     color="var(--mantine-primary-color-filled)",
 )
@@ -324,5 +326,6 @@ graph_menu = html.Div(
         graph_stk_graph_modal,
         graph_stk_code_modal,
         graph_vertex_colors_modal,
+        graph_bb_colors_modal,
     ]
 )
