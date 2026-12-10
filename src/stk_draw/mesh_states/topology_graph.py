@@ -11,7 +11,7 @@ from dash_vtk.utils import to_mesh_state
 import numpy as np
 import pyvista as pv
 
-from settings.config import THETA_RESOLUTION, PHI_RESOLUTION
+from settings.config import THETA_RESOLUTION, PHI_RESOLUTION, N_SIDES
 from mesh_states.empty import EMPTY_MESH_STATE, EMPTY_COLORED_MESH_STATE
 from utils.geometry import offset_direction, parallel_line_spacing
 
@@ -137,7 +137,7 @@ def edges_mesh_state(graph, tube_radius, sphere_radius):
         return EMPTY_MESH_STATE
     lines = pv.PolyData(points, lines=lines)
     # Capped so the ends of the dashes are closed
-    edges = lines.tube(radius=tube_radius, n_sides=24, capping=True)
+    edges = lines.tube(radius=tube_radius, n_sides=N_SIDES, capping=True)
     return to_mesh_state(edges)
 
 
