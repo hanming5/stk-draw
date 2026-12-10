@@ -11,6 +11,7 @@ from dash_vtk.utils import to_mesh_state
 import pyvista as pv
 
 from stk_utils.pyvista_info import get_pyvista_atom_info, get_pyvista_bond_info
+from settings.config import THETA_RESOLUTION, PHI_RESOLUTION
 from mesh_states.empty import EMPTY_COLORED_MESH_STATE
 
 def bonds_mesh_state(mol, sphere_radius, tube_radius, color_mode="light"):
@@ -44,7 +45,7 @@ def atoms_mesh_state(mol, sphere_radius, color_mode="light"):
     lines.point_data["colors"] = atom_colors
     spheres = lines.glyph(
         geom=pv.Sphere(
-            radius=sphere_radius, theta_resolution=24, phi_resolution=24
+            radius=sphere_radius, theta_resolution=THETA_RESOLUTION, phi_resolution=PHI_RESOLUTION
         ),
         orient=False,
         scale=False,

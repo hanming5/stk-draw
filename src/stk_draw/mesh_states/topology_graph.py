@@ -11,6 +11,7 @@ from dash_vtk.utils import to_mesh_state
 import numpy as np
 import pyvista as pv
 
+from settings.config import THETA_RESOLUTION, PHI_RESOLUTION
 from mesh_states.empty import EMPTY_MESH_STATE, EMPTY_COLORED_MESH_STATE
 from utils.geometry import offset_direction, parallel_line_spacing
 
@@ -151,7 +152,7 @@ def vertices_mesh_state(graph, sphere_radius, bb_colors=None):
         return EMPTY_COLORED_MESH_STATE
     vertices = lines.glyph(
         geom=pv.Sphere(
-            radius=sphere_radius, theta_resolution=24, phi_resolution=24
+            radius=sphere_radius, theta_resolution=THETA_RESOLUTION, phi_resolution=PHI_RESOLUTION
         ),
         orient=False,
         scale=False,
