@@ -6,14 +6,23 @@ Config
 Initial display settings shared by the layout and callbacks.
 """
 
+# Temporary settings for taking high resolution, consistent publication screenshots
+PUBLICATION_MODE = True
+
 # Tube and sphere radii of each view, and how much one button press changes them.
 GRAPH_RADII = {"tube": 0.05, "sphere": 0.15, "step": 0.01}
 MOL_RADII = {"tube": 0.15, "sphere": 0.45, "step": 0.03}
 
 # Mesh state resolution for spheres and number of sides for tubes
-THETA_RESOLUTION = 30
-PHI_RESOLUTION = 30
-N_SIDES = 30
+THETA_RESOLUTION = 150 if PUBLICATION_MODE else 30
+PHI_RESOLUTION = 150 if PUBLICATION_MODE else 30
+N_SIDES = 150 if PUBLICATION_MODE else 30
+
+# View cameras use parallel (orthographic) projection, without perspective
+PARALLEL_PROJECTION = PUBLICATION_MODE
+
+# Most notifications shown at once (0 hides them)
+NOTIFICATION_LIMIT = 0 if PUBLICATION_MODE else 25
 
 # Vertex colors of the topology graph, assigned in order to new vertex types
 # and (bottom to top, by position in the list) to building blocks without a
