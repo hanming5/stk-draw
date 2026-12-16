@@ -19,6 +19,7 @@ from dash import (
 )
 from dash.exceptions import PreventUpdate
 from stk_utils.atom_labels import stk_atom_options
+from stk_utils.functional_group import GENERIC_TYPE
 from stk_utils.stk_dict import mol_from_dict, rdkit_mol_from_dict
 from utils.rdkit_drawing import draw_image
 from components.common.notification import notify
@@ -170,11 +171,15 @@ def save_edit_fg(n_clicks, values, selected_fg, selected_bb, bb_data):
     if not selected_fg or not selected_bb:
         raise PreventUpdate
     i = int(selected_bb)
+    fg = selected_bb_fgs(bb_data, selected_bb)[int(selected_fg)]
     bb_patch = Patch()
+    fg_patch = bb_patch[i]["mol"]["functional_groups"][int(selected_fg)]
     for key, value in zip(_keys(ctx.states_list[0]), values):
-        bb_patch[i]["mol"]["functional_groups"][int(selected_fg)][key] = [
-            int(atom_id) for atom_id in value or []
-        ]
+        atom_ids = [int(atom_id) for atom_id in value or []]
+        fg_patch[key] = atom_ids
+        if key in ("bonders", "deleters") and set(atom_ids) != set(fg[key]):
+            # The type's bond order may work for the new bonders and deleters
+            fg_patch["type"] = GENERIC_TYPE
     return "fg-edit-modal", bb_patch, notify(
         f"Edited functional group {selected_fg} of building block {bb_data[i]['name']}",
         "success",

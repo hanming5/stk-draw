@@ -5,6 +5,8 @@ Functional group factories available in stk.
 import stk
 from rdkit import Chem
 
+from stk_utils.functional_group import GENERIC_TYPE
+
 # factory label -> (functional group string, default bonders, default deleters, default placers)
 # SMARTS string modified from stk documentation/factories to have explicit bonding information
 # https://www.daylight.com/dayhtml_tutorials/languages/smarts/smarts_examples.html
@@ -83,6 +85,29 @@ FUNCTIONAL_GROUP_FACTORIES = {
     "Thiol factory": ("[*]-[SX2]-[H]", (1,), (2,), None), # Original SMARTS string: "[*][S][H]"
 }
 
+# factory label -> functional group type (see functional_group)
+FUNCTIONAL_GROUP_FACTORY_TYPES = {
+    "Alcohol factory": "Alcohol",
+    "Aldehyde factory": "Aldehyde",
+    "Amide factory": "Amide",
+    "Boronic acid factory": "BoronicAcid",
+    "Bromo factory": "Bromo",
+    "Carboxylic acid factory": "CarboxylicAcid",
+    "Dibromo factory": "Dibromo",
+    "Difluoro factory": "Difluoro",
+    "Diol factory": "Diol",
+    "Fluoro factory": "Fluoro",
+    "Iodo factory": "Iodo",
+    "Primary amino factory": "PrimaryAmino",
+    "Pyridyl factory": "Pyridyl",
+    "Secondary amino factory": "SecondaryAmino",
+    "SMARTS functional group factory": GENERIC_TYPE,
+    "Terminal alkene factory": "Alkene",
+    "Terminal alkyne factory": "Alkyne",
+    "Thioacid factory": "Thioacid",
+    "Thiol factory": "Thiol",
+}
+
 
 def fg_factory_options() -> list[str]:
     """
@@ -102,6 +127,19 @@ def get_fg_factory_defaults(fg_factory: str) -> tuple[list[int] | None, list[int
         _, bonders, deleters, placers = FUNCTIONAL_GROUP_FACTORIES[fg_factory]
         return bonders, deleters, placers
     return None, None, None
+
+
+def get_fg_factory_type(fg_factory: str, bonders: list[int], deleters: list[int]) -> str:
+    """
+    Get the type of the functional groups a factory makes.
+
+    Generic if the bonders or deleters are not the factory defaults, as the
+    bonders may then not have the free valence for a double bond.
+    """
+    default_bonders, default_deleters, _ = get_fg_factory_defaults(fg_factory)
+    if set(bonders) != set(default_bonders or ()) or set(deleters) != set(default_deleters or ()):
+        return GENERIC_TYPE
+    return FUNCTIONAL_GROUP_FACTORY_TYPES.get(fg_factory, GENERIC_TYPE)
 
 
 def get_atom_indices(smarts_string: str) -> list[int]:

@@ -18,15 +18,22 @@ from dash import (
     ALL,
 )
 from dash.exceptions import PreventUpdate
+from stk_utils.functional_group import fg_type_label
 from stk_utils.stk_dict import mol_from_dict
 from mesh_states.selection import highlight_spheres_mesh_state
 from components.common.notification import notify
 
 
+def fg_label(fg):
+    """The functional group's typ and atom ids."""
+    atom_ids = {key: ids for key, ids in fg.items() if key != "type"}
+    return f"{fg_type_label(fg)} {atom_ids}"
+
+
 def fg_options(fgs):
-    """Options for the functional group select, labelled by functional group."""
+    """Options for the functional group select."""
     if fgs:
-        return [{"label": str(fg), "value": str(i)} for i, fg in enumerate(fgs)]
+        return [{"label": fg_label(fg), "value": str(i)} for i, fg in enumerate(fgs)]
     return []
 
 

@@ -17,7 +17,11 @@ import stk
 from rdkit import Chem
 from stk_utils.stk_dict import mol_from_dict, mol_to_dict
 from stk_utils.atom_labels import smarts_atom_options
-from stk_utils.functional_group_factories import get_fg_factory_string, get_fg_factory_defaults
+from stk_utils.functional_group_factories import (
+    get_fg_factory_defaults,
+    get_fg_factory_string,
+    get_fg_factory_type,
+)
 from utils.rdkit_drawing import draw_image
 
 from callbacks.building_blocks.functional_groups import save_new_fgs
@@ -225,6 +229,13 @@ def add_fg_factory(n_clicks, bb_data, selected_bb, fg_factory, fg_string, bonder
             ),
         )
     new_fgs = mol_to_dict(new_mol)["functional_groups"] or []
+    if fg_factory != "Ring amine factory":
+        # SmartsFunctionalGroupFactory only makes generic functional groups
+        fg_type = get_fg_factory_type(
+            fg_factory, [int(i) for i in bonders], [int(i) for i in deleters]
+        )
+        for fg in new_fgs:
+            fg["type"] = fg_type
     description = "ring amine" if fg_factory == "Ring amine factory" else f"SMARTS {fg_string}"
     bb_patch, options, selected_fg, notification = save_new_fgs(bb_data, selected_bb, new_fgs, description)
     return "fg-factory-modal", bb_patch, options, selected_fg, None, notification

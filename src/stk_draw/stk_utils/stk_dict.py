@@ -5,6 +5,8 @@ from rdkit.Chem import AllChem
 # Clean up in stk.BuildingBlock.init_from_file
 from stk._internal.utilities.utilities import remake
 
+from stk_utils.functional_group import fg_from_dict, fg_to_dict
+
 
 def mol_to_dict(mol: stk.Molecule) -> dict:
     """
@@ -17,14 +19,7 @@ def mol_to_dict(mol: stk.Molecule) -> dict:
         if functional_groups_list:
             functional_groups = []
         for functional_group in functional_groups_list:
-            functional_groups.append(
-                {
-                    "atoms": list(functional_group.get_atom_ids()),
-                    "bonders": list(functional_group.get_bonder_ids()),
-                    "deleters": list(functional_group.get_deleter_ids()),
-                    "placers": list(functional_group.get_placer_ids()),
-                }
-            )
+            functional_groups.append(fg_to_dict(functional_group))
         placer_ids = list(mol.get_placer_ids())
     return {
         "atomlite": mol.to_atomlite(),
@@ -43,18 +38,10 @@ def mol_from_dict(data: dict) -> stk.BuildingBlock:
     )
     atoms = {atom.get_id(): atom for atom in mol.get_atoms()}
     if data["functional_groups"]:
-        functional_groups = []
-        for functional_group in data["functional_groups"]:
-            functional_groups.append(
-                stk.GenericFunctionalGroup(
-                    atoms=[atoms[id] for id in functional_group["atoms"]],
-                    bonders=[atoms[id] for id in functional_group["bonders"]],
-                    deleters=[
-                        atoms[id] for id in functional_group["deleters"]
-                    ],
-                    placers=[atoms[id] for id in functional_group["placers"]],
-                )
-            )
+        functional_groups = [
+            fg_from_dict(functional_group, atoms)
+            for functional_group in data["functional_groups"]
+        ]
         return stk.BuildingBlock.init_from_molecule(
             molecule=mol, functional_groups=functional_groups
         )
