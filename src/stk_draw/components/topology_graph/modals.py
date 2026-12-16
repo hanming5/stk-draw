@@ -2,6 +2,7 @@ from dash import html
 import dash_mantine_components as dmc
 
 from components.common.tooltip import with_tooltip
+from utils.text import class_name_text
 
 
 graph_stk_graph_menu = dmc.Group(
@@ -88,7 +89,7 @@ def graph_vertex_color_inputs(graph):
         children.append(
             dmc.ColorInput(
                 id={"type": "graph-vertex-color-input", "vertex_type": vertex_type},
-                label=vertex_type,
+                label=class_name_text(vertex_type),
                 value=f"rgb({r}, {g}, {b})",
                 format="rgb",
             )

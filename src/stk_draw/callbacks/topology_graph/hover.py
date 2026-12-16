@@ -18,6 +18,7 @@ from utils.graph_selection import (
     closest_edge,
 )
 import numpy as np
+from utils.text import class_name_text
 
 
 @callback(
@@ -40,7 +41,7 @@ def hover_graph(info, graph_data):
         vertex = graph.get_vertex(vertex_id)
         x, y, z = vertex.position
         return (
-            f"Vertex {vertex_id}: {vertex.type} at ({x:.2f}, {y:.2f}, {z:.2f})",
+            f"Vertex {vertex_id}: {class_name_text(vertex.type, capitalize=False)} at ({x:.2f}, {y:.2f}, {z:.2f})",
             False
         )
 

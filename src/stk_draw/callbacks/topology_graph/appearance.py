@@ -26,6 +26,7 @@ from components.topology_graph.modals import (
 from stk_utils.building_blocks import bb_colors
 from components.common.notification import notify, update_notification
 from settings.config import GRAPH_RADII
+from utils.text import class_name_text
 
 
 radius_callbacks("graph", GRAPH_RADII)
@@ -104,7 +105,7 @@ def change_vertex_color(values, graph_data, last_notification):
     graph_patch = Patch()
     graph_patch["vertex_type_colors"][vertex_type] = color
     return graph_patch, color_notification(
-        f"Changed {vertex_type} color to ", color, last_notification
+        f"Changed {class_name_text(vertex_type, capitalize=False)} color to ", color, last_notification
     )
 
 
