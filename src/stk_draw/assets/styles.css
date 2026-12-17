@@ -95,6 +95,26 @@
     border-color: var(--paper-border-color);
 }
 
+/* view with an alert above it: the alert takes its height from the view, and
+   contain keeps it from changing the height of the card */
+.view-with-alert {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    contain: size;
+}
+
+/* long messages scroll */
+#mol-alert {
+    flex: none;
+    max-height: 100%;
+    overflow-y: auto;
+}
+
+#mol-alert:not(:empty) {
+    margin-bottom: var(--mantine-spacing-md);
+}
+
 /* set active building blocks modal */
 .bb-set-active-card:not([data-status="primary"]) .mantine-Image-root {
     opacity: 0.35;

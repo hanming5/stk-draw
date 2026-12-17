@@ -14,12 +14,11 @@ from topology_types.registry import TOPOLOGY_TYPES
 
 class BuildError(ValueError):
     """The molecule can't be built from the graph and building blocks as
-    they are. Shown in a notification with the given color and duration."""
+    they are. Shown in an alert with the given color."""
 
-    def __init__(self, message: str, color: str = "danger", duration: int = 6000):
+    def __init__(self, message: str, color: str = "danger"):
         super().__init__(message)
         self.color = color
-        self.duration = duration
 
 
 def build(
@@ -39,6 +38,6 @@ def build(
     if not topology_type.supported:
         return None  # nothing to build until the type has a molecule builder
     if not graph_data["vertices"]:
-        raise BuildError("Add vertices to the graph", "warning", duration=4000)
+        raise BuildError("Add vertices to the graph", "warning")
     building_blocks = bbs_from_data(bb_data, graph_data)
     return topology_type.build_molecule(graph_data, building_blocks, optimizer)
