@@ -2,6 +2,7 @@ from dash import html
 import dash_mantine_components as dmc
 
 from components.common.tooltip import with_tooltip
+from utils.text import class_name_text
 
 
 graph_stk_graph_menu = dmc.Group(
@@ -88,7 +89,7 @@ def graph_vertex_color_inputs(graph):
         children.append(
             dmc.ColorInput(
                 id={"type": "graph-vertex-color-input", "vertex_type": vertex_type},
-                label=vertex_type,
+                label=class_name_text(vertex_type),
                 value=f"rgb({r}, {g}, {b})",
                 format="rgb",
             )
@@ -102,6 +103,49 @@ graph_vertex_colors_modal = dmc.Modal(
     ],
     id="graph-vertex-colors-modal",
     title="Vertex type colors",
+    size="sm",
+    opened=False,
+    centered=True,
+)
+
+
+def graph_bb_color_inputs(colors):
+    """
+    colors: building block name -> [r, g, b], and None -> the unassigned
+    vertex color (see bb_colors).
+    """
+    children = []
+    for name, (r, g, b) in colors.items():
+        if name is None:
+            continue
+        children.append(
+            dmc.ColorInput(
+                id={"type": "graph-bb-color-input", "bb": name},
+                label=name,
+                value=f"rgb({r}, {g}, {b})",
+                format="rgb",
+            )
+        )
+    r, g, b = colors[None]
+    children.append(
+        dmc.ColorInput(
+            # Pattern-matching like the other inputs, since it is only in
+            # the layout while the modal is open
+            id={"type": "graph-bb-unassigned-color-input", "index": 0},
+            label="Unassigned vertices",
+            value=f"rgb({r}, {g}, {b})",
+            format="rgb",
+        )
+    )
+    return dmc.SimpleGrid(children, cols={"base": 1, "sm": 2})
+
+
+graph_bb_colors_modal = dmc.Modal(
+    [
+        # Filled with the building blocks' colors each time it opens
+    ],
+    id="graph-bb-colors-modal",
+    title="Building block assignment colors",
     size="sm",
     opened=False,
     centered=True,

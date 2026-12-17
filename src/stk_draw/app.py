@@ -19,6 +19,7 @@ from components.stk_molecule.stores import mol_stores
 from components.topology_graph.stores import graph_stores
 from components.pages.terms import terms_page
 from components.pages.workspace import workspace_page
+from settings.config import NOTIFICATION_LIMIT, PUBLICATION_MODE
 from settings.theme import THEME
 
 scripts = [
@@ -36,6 +37,8 @@ app = Dash(
     title="stk-draw",
     external_scripts=scripts,
     external_stylesheets=stylesheets,
+    # the screenshot helpers load only in publication mode
+    assets_ignore="" if PUBLICATION_MODE else r"publication\.js",
 )
 # Use the SVG favicon link (Dash only detects assets/favicon.ico)
 app.index_string = app.index_string.replace(
@@ -62,7 +65,7 @@ app.layout = dmc.MantineProvider(
             position="top-right",
             withAutoCloseProgress=True,
             layout="stacked",
-            limit=25,
+            limit=NOTIFICATION_LIMIT,
         ),
         dmc.Container(
             fluid=True,

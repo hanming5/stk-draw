@@ -4,6 +4,7 @@ from settings.interaction_modes import (
     navigate_interaction,
 )
 from mesh_states.empty import EMPTY_MESH_STATE, EMPTY_COLORED_MESH_STATE
+from settings.config import EDGE_COLOR, PARALLEL_PROJECTION
 
 
 graph_view = dash_vtk.View(
@@ -12,9 +13,11 @@ graph_view = dash_vtk.View(
     interactorSettings=navigate_interaction,
     background=[1, 1, 1],
     triggerResetCamera=0,
+    cameraParallelProjection=PARALLEL_PROJECTION,
     children=[
         dash_vtk.GeometryRepresentation(
             id="graph-edges-rep",
+            property={"color": [c / 255 for c in EDGE_COLOR]},
             children=[
                 dash_vtk.Mesh(
                     id="graph-edges-mesh",

@@ -9,6 +9,7 @@ Cages, built from metal and ligand building blocks with dative bonds.
 import stk
 
 from stk_utils.custom_topology import CustomTopology
+from stk_utils.functional_group import BOND_ORDERS
 from topology_types.base import TopologyType, graph_prototypes
 
 # stk cage topology graphs that can be opened (File > Open from stk)
@@ -55,7 +56,7 @@ STK_GRAPHS = {
 
 
 def build_cage(graph_data, building_blocks, optimizer):
-    """Build a cage with dative metal-ligand bonds."""
+    """Build a cage using bond orders from the functional group types."""
     vertex_prototypes, edge_prototypes = graph_prototypes(
         graph_data, CAGE.vertex_classes
     )
@@ -73,16 +74,7 @@ def build_cage(graph_data, building_blocks, optimizer):
             edge_prototypes=edge_prototypes,
             vertex_alignments=vertex_alignments,
             reaction_factory=stk.DativeReactionFactory(
-                stk.GenericReactionFactory(
-                    bond_orders={
-                        frozenset(
-                            {
-                                stk.GenericFunctionalGroup,
-                                stk.SingleAtom,
-                            }
-                        ): 9,
-                    },
-                ),
+                stk.GenericReactionFactory(bond_orders=BOND_ORDERS),
             ),
             optimizer=optimizer,
         ),

@@ -16,14 +16,21 @@ mol_card = dmc.Card(
         html.Div(mol_menu, className="menu-card-header"),
         dmc.CardSection(
             children=[
-                dmc.FloatingTooltip(
-                    label="",
-                    id="mol-view-tooltip",
-                    disabled=True,
-                    multiline=True,
-                    offset=15,
-                    boxWrapperProps={"w": "100%", "h": "100%"},
-                    children=mol_view,
+                html.Div(
+                    [
+                        # Filled by build_mol
+                        html.Div(id="mol-alert"),
+                        dmc.FloatingTooltip(
+                            label="",
+                            id="mol-view-tooltip",
+                            disabled=True,
+                            multiline=True,
+                            offset=15,
+                            boxWrapperProps={"w": "100%", "flex": "1 1 0", "mih": 0},
+                            children=mol_view,
+                        ),
+                    ],
+                    className="view-with-alert",
                 ),
             ],
             p="md",

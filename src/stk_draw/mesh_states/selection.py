@@ -11,6 +11,7 @@ from dash_vtk.utils import to_mesh_state
 import pyvista as pv
 import numpy as np
 
+from settings.config import THETA_RESOLUTION, PHI_RESOLUTION, N_SIDES
 from mesh_states.empty import EMPTY_MESH_STATE
 
 
@@ -22,8 +23,8 @@ def highlight_spheres_mesh_state(centers, sphere_radius):
     highlight = lines.glyph(
         geom=pv.Sphere(
             radius=sphere_radius * 2,
-            theta_resolution=24,
-            phi_resolution=24,
+            theta_resolution=THETA_RESOLUTION,
+            phi_resolution=PHI_RESOLUTION,
         ),
         orient=False,
         scale=False,
@@ -70,7 +71,7 @@ def highlight_tubes_mesh_state(endpoints, tube_radius, half_widths=None):
             ],
         )
         tubes.append(
-            lines.tube(radius=tube_radius * 2 + half_width, n_sides=24)
+            lines.tube(radius=tube_radius * 2 + half_width, n_sides=N_SIDES)
         )
     highlight = pv.merge(tubes) if len(tubes) > 1 else tubes[0]
     return to_mesh_state(highlight)

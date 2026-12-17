@@ -2,7 +2,7 @@ from dash import dcc, html
 import dash_mantine_components as dmc
 
 from stk_utils.building_blocks import SOURCE_EDITOR, SOURCE_FILE
-from components.common.notification import notification_icon
+from components.common.notification import alert
 from components.common.tooltip import with_tooltip
 from components.building_blocks.molecule_editor import molecule_editor
 from components.building_blocks.functional_groups import fg_edit_panel
@@ -53,11 +53,9 @@ def bb_set_active_switches(bbs, images, direct_assigned=False):
     if direct_assigned:
         # stk only uses the active building blocks when no vertex is assigned
         children.append(
-            dmc.Alert(
+            alert(
                 "Remove direct building block vertex assignments to use indirect assignments",
-                icon=notification_icon("warning"),
-                color="yellow",
-                variant="light",
+                "warning",
             )
         )
     children.append(

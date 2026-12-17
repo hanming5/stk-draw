@@ -17,6 +17,7 @@ from dash import (
 from dash.exceptions import PreventUpdate
 from topology_types.registry import TOPOLOGY_TYPES
 from components.common.notification import notify
+from utils.text import class_name_text
 
 
 @callback(
@@ -59,7 +60,10 @@ def change_graph_name(name, graph_data):
 def set_vertex_type_options(graph_data, options, selected_vertices):
     """Offer the vertex types of the graph's topology type."""
     topology_type = TOPOLOGY_TYPES.get(graph_data["type"])
-    types = topology_type.vertex_types if topology_type else []
+    types = [
+        {"label": class_name_text(vertex_type), "value": vertex_type}
+        for vertex_type in (topology_type.vertex_types if topology_type else [])
+    ]
     if types == options:
         if selected_vertices:
             raise PreventUpdate

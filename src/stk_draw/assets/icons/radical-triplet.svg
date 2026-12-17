@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+<!-- electron dots; spin arrows in Tabler's arrow style (MIT), dimmed -->
+<circle cx="5" cy="5.5" r="2.25" fill="currentColor"/><circle cx="12" cy="5.5" r="2.25" fill="currentColor"/><path d="M15 10V21M15 10l-4 4M18.5 10V21M18.5 10l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+</svg>

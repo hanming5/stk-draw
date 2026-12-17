@@ -11,6 +11,7 @@ from dash_vtk.utils import to_mesh_state
 import numpy as np
 import pyvista as pv
 
+from settings.config import THETA_RESOLUTION, PHI_RESOLUTION, N_SIDES
 from mesh_states.empty import EMPTY_MESH_STATE, EMPTY_COLORED_MESH_STATE
 from utils.geometry import offset_direction, parallel_line_spacing
 
@@ -23,11 +24,14 @@ DASH_LENGTH = 3
 DASH_GAP = 1
 
 
-def build_lines(graph):
+def build_lines(graph, bb_colors=None):
     """
     Build base PyVista PolyData object.
+
+    bb_colors (building block name -> color) colors the vertices by building
+    block instead of by type (see TopologyGraph.get_vertex_info).
     """
-    vertex_positions, edges, vertex_colors = graph.get_pyvista_info()
+    vertex_positions, edges, vertex_colors = graph.get_pyvista_info(bb_colors)
     lines = pv.PolyData(
         vertex_positions,
         lines=edges,
@@ -133,20 +137,22 @@ def edges_mesh_state(graph, tube_radius, sphere_radius):
         return EMPTY_MESH_STATE
     lines = pv.PolyData(points, lines=lines)
     # Capped so the ends of the dashes are closed
-    edges = lines.tube(radius=tube_radius, n_sides=24, capping=True)
+    edges = lines.tube(radius=tube_radius, n_sides=N_SIDES, capping=True)
     return to_mesh_state(edges)
 
 
-def vertices_mesh_state(graph, sphere_radius):
+def vertices_mesh_state(graph, sphere_radius, bb_colors=None):
     """
     Create mesh state for spheres at the vertices.
+
+    bb_colors: see build_lines.
     """
-    lines = build_lines(graph)
+    lines = build_lines(graph, bb_colors)
     if lines.n_points == 0:
         return EMPTY_COLORED_MESH_STATE
     vertices = lines.glyph(
         geom=pv.Sphere(
-            radius=sphere_radius, theta_resolution=24, phi_resolution=24
+            radius=sphere_radius, theta_resolution=THETA_RESOLUTION, phi_resolution=PHI_RESOLUTION
         ),
         orient=False,
         scale=False,

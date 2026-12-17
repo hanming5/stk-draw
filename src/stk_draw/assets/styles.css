@@ -95,6 +95,26 @@
     border-color: var(--paper-border-color);
 }
 
+/* view with an alert above it: the alert takes its height from the view, and
+   contain keeps it from changing the height of the card */
+.view-with-alert {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    contain: size;
+}
+
+/* long messages scroll */
+#mol-alert {
+    flex: none;
+    max-height: 100%;
+    overflow-y: auto;
+}
+
+#mol-alert:not(:empty) {
+    margin-bottom: var(--mantine-spacing-md);
+}
+
 /* set active building blocks modal */
 .bb-set-active-card:not([data-status="primary"]) .mantine-Image-root {
     opacity: 0.35;
@@ -684,9 +704,23 @@
     filter: invert(0.85);
 }
 
+/* sub-toolbar icons at 24px like the main tools (Kekule sizes them 21px
+   for its original 21px images) */
+.molecule-editor .K-Chem-InnerToolbar.K-Chem-Composer-Assoc-Toolbar .K-Pri-Glyph-Content {
+    width: 24px;
+    height: 24px;
+}
+
+/* sub-toolbar and zoom buttons sized like the main tools (Kekule fixes
+   them at 32px tall and gives the zoom buttons less padding) */
+.molecule-editor .K-Chem-Composer :is(.K-Chem-Composer-Assoc-Toolbar, .K-Chem-Composer-Zoom-Toolbar) .K-Button {
+    height: auto;
+    padding: .4em .6em;
+}
+
 /* replaced Kekule icons:
    - Tabler from the Iconify API
-   - IconOven from assets/icons (restyled to Tabler's 2px stroke) */
+   - custom icons in Tabler's style (2px stroke) from assets/icons */
 :is(.molecule-editor, .K-Top-Layer) :is(
     .K-Chem-NewDoc, .K-Chem-Undo, .K-Chem-Redo, .K-Chem-Copy, .K-Chem-Cut,
     .K-Chem-Paste, .K-Chem-ZoomIn, .K-Chem-ZoomOut,
@@ -698,7 +732,27 @@
     .K-Chem-ClientDragScrollIaController, .K-Chem-Toggle-Select-State,
     .K-Chem-MolNodeChargeIaController-Clear,
     .K-Chem-MolNodeChargeIaController-Positive,
-    .K-Chem-MolNodeChargeIaController-Negative
+    .K-Chem-MolNodeChargeIaController-Negative,
+    .K-Chem-MolNodeChargeIaController-ElectronicBiasPositive,
+    .K-Chem-MolNodeChargeIaController-ElectronicBiasNegative,
+    .K-Chem-MolNodeChargeIaController-Singlet,
+    .K-Chem-MolNodeChargeIaController-Triplet,
+    .K-Chem-MolNodeChargeIaController-Doublet,
+    .K-Chem-AttachedMarkerIaController-LonePair,
+    .K-Chem-MolRingIaController-3, .K-Chem-MolRingIaController-4,
+    .K-Chem-MolRingIaController-5, .K-Chem-MolRingIaController-6,
+    .K-Chem-MolFlexRingIaController, .K-Chem-MolRingIaController-Ar-6,
+    .K-Chem-RepositoryStructureFragmentIaController-CyclopentaneHaworth1,
+    .K-Chem-RepositoryStructureFragmentIaController-CyclohexaneHaworth1,
+    .K-Chem-RepositoryStructureFragmentIaController-CyclohexaneChair1,
+    .K-Chem-RepositoryStructureFragmentIaController-CyclohexaneChair2,
+    .K-Chem-MolBondIaController-Single, .K-Chem-MolBondIaController-Double,
+    .K-Chem-MolBondIaController-Triple, .K-Chem-MolBondIaController-WedgeUp,
+    .K-Chem-MolBondIaController-WedgeDown, .K-Chem-MolFlexChainIaController,
+    .K-Chem-TrackInputIaController,
+    .K-Chem-RepositoryStructureFragmentIaController-Fischer1,
+    .K-Chem-RepositoryStructureFragmentIaController-SawhorseStaggered,
+    .K-Chem-RepositoryStructureFragmentIaController-SawhorseEclipsed
 ) > .K-Pri-Glyph-Content {
     background-image: none !important;
     background-color: currentColor;
@@ -722,14 +776,14 @@
 .K-Chem-BasicMolEraserIaController { --k-icon: url(https://api.iconify.design/tabler/eraser.svg); }
 .K-Chem-MolBondIaController { --k-icon: url(https://api.iconify.design/tabler/stroke-straight.svg); }
 .K-Chem-MolAtomIaController { --k-icon: url(https://api.iconify.design/tabler/atom.svg); }
-.K-Chem-MolRingIaController { --k-icon: url(icons/iconoven-benzene-ring.svg); }
+.K-Chem-MolRingIaController { --k-icon: url(icons/ring-aromatic-6.svg); }
 .K-Chem-MolNodeChargeIaController { --k-icon: url(https://api.iconify.design/tabler/plus-minus.svg); }
 
 /* select sub-toolbar */
-.K-Chem-SelectIaController-Marquee { --k-icon: url(https://api.iconify.design/tabler/marquee-2.svg); }
-.K-Chem-SelectIaController-Lasso { --k-icon: url(https://api.iconify.design/tabler/lasso.svg); }
-.K-Chem-SelectIaController-Brush { --k-icon: url(https://api.iconify.design/tabler/brush.svg); }
-.K-Chem-SelectIaController-Ancestor { --k-icon: url(icons/iconoven-molecule.svg); }
+.K-Chem-SelectIaController-Marquee { --k-icon: url(icons/select-marquee.svg); }
+.K-Chem-SelectIaController-Lasso { --k-icon: url(icons/select-lasso.svg); }
+.K-Chem-SelectIaController-Brush { --k-icon: url(icons/select-brush.svg); }
+.K-Chem-SelectIaController-Ancestor { --k-icon: url(icons/select-molecule.svg); }
 .K-Chem-ClientDragScrollIaController { --k-icon: url(https://api.iconify.design/tabler/hand-stop.svg); }
 .K-Chem-Toggle-Select-State { --k-icon: url(https://api.iconify.design/tabler/layers-selected.svg); }
 
@@ -737,6 +791,36 @@
 .K-Chem-MolNodeChargeIaController-Clear { --k-icon: url(https://api.iconify.design/tabler/circle-off.svg); }
 .K-Chem-MolNodeChargeIaController-Positive { --k-icon: url(https://api.iconify.design/tabler/circle-plus.svg); }
 .K-Chem-MolNodeChargeIaController-Negative { --k-icon: url(https://api.iconify.design/tabler/circle-minus.svg); }
+.K-Chem-MolNodeChargeIaController-ElectronicBiasPositive { --k-icon: url(icons/charge-partial-positive.svg); }
+.K-Chem-MolNodeChargeIaController-ElectronicBiasNegative { --k-icon: url(icons/charge-partial-negative.svg); }
+.K-Chem-MolNodeChargeIaController-Singlet { --k-icon: url(icons/radical-singlet.svg); }
+.K-Chem-MolNodeChargeIaController-Triplet { --k-icon: url(icons/radical-triplet.svg); }
+.K-Chem-MolNodeChargeIaController-Doublet { --k-icon: url(icons/radical-doublet.svg); }
+.K-Chem-AttachedMarkerIaController-LonePair { --k-icon: url(icons/lone-pair.svg); }
+
+/* ring sub-toolbar */
+.K-Chem-MolRingIaController-3 { --k-icon: url(https://api.iconify.design/tabler/triangle.svg); }
+.K-Chem-MolRingIaController-4 { --k-icon: url(https://api.iconify.design/tabler/square.svg); }
+.K-Chem-MolRingIaController-5 { --k-icon: url(https://api.iconify.design/tabler/pentagon.svg); }
+.K-Chem-MolRingIaController-6 { --k-icon: url(https://api.iconify.design/tabler/hexagon.svg); }
+.K-Chem-MolFlexRingIaController { --k-icon: url(icons/ring-flex.svg); }
+.K-Chem-MolRingIaController-Ar-6 { --k-icon: url(icons/ring-aromatic-6.svg); }
+.K-Chem-RepositoryStructureFragmentIaController-CyclopentaneHaworth1 { --k-icon: url(icons/ring-cyclopentane-haworth.svg); }
+.K-Chem-RepositoryStructureFragmentIaController-CyclohexaneHaworth1 { --k-icon: url(icons/ring-cyclohexane-haworth.svg); }
+.K-Chem-RepositoryStructureFragmentIaController-CyclohexaneChair1 { --k-icon: url(icons/ring-cyclohexane-chair-1.svg); }
+.K-Chem-RepositoryStructureFragmentIaController-CyclohexaneChair2 { --k-icon: url(icons/ring-cyclohexane-chair-2.svg); }
+
+/* bond sub-toolbar */
+.K-Chem-MolBondIaController-Single { --k-icon: url(icons/bond-single.svg); }
+.K-Chem-MolBondIaController-Double { --k-icon: url(icons/bond-double.svg); }
+.K-Chem-MolBondIaController-Triple { --k-icon: url(icons/bond-triple.svg); }
+.K-Chem-MolBondIaController-WedgeUp { --k-icon: url(icons/bond-wedge-up.svg); }
+.K-Chem-MolBondIaController-WedgeDown { --k-icon: url(icons/bond-wedge-down.svg); }
+.K-Chem-MolFlexChainIaController { --k-icon: url(icons/bond-flex-chain.svg); }
+.K-Chem-TrackInputIaController { --k-icon: url(https://api.iconify.design/tabler/writing.svg); }
+.K-Chem-RepositoryStructureFragmentIaController-Fischer1 { --k-icon: url(https://api.iconify.design/tabler/plus.svg); }
+.K-Chem-RepositoryStructureFragmentIaController-SawhorseStaggered { --k-icon: url(icons/bond-sawhorse-staggered.svg); }
+.K-Chem-RepositoryStructureFragmentIaController-SawhorseEclipsed { --k-icon: url(icons/bond-sawhorse-eclipsed.svg); }
 
 /* charge button while one atom is selected
    with no charge (marked by assets/molecule_editor.js), the charge tool's icon instead of "+/-" text */

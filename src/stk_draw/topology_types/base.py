@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 from types import ModuleType
 
 import stk
+from utils.text import class_name_text
 
 # (graph data, building blocks, optimizer) -> constructed molecule
 MoleculeBuilder = abc.Callable[
@@ -124,7 +125,7 @@ def graph_prototypes(
     for vertex in graph_data["vertices"]:
         if vertex["type"] not in vertex_classes:
             raise ValueError(
-                f"Change vertex type {vertex["type"]} to a "
+                f"Change vertex type {class_name_text(vertex["type"], capitalize=False)} to a "
                 f"{graph_data["type"]} vertex type"
             )
         aligner_edge = vertex.get("aligner_edge", 0)

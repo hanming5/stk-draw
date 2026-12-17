@@ -29,6 +29,7 @@ from settings.interaction_modes import (
 )
 from components.common.notification import notify
 import numpy as np
+from utils.text import class_name_text
 
 
 @callback(
@@ -61,7 +62,8 @@ def change_vertex_type(vertex_type, graph_data, selected_vertices, selected_edge
         for vertex1_id, vertex2_id in selected_edges
     ]
     message = "\n".join(
-        f"Vertex {id_map[id]}: {old_type} → {vertex_type}"
+        f"Vertex {id_map[id]}: {class_name_text(old_type, capitalize=False)}"
+        f" → {class_name_text(vertex_type, capitalize=False)}"
         for id, old_type in changes
     )
     return graph.to_dict(), mapped_selected, mapped_edges, notify(message, "success", duration=3000)
@@ -89,7 +91,7 @@ def add_vertex(n_clicks, vertex_type, graph_data):
         graph.to_dict(),
         [mapped_selected],
         notify(
-            f"Added vertex {mapped_selected}: {vertex.type} at ({x:.2f}, {y:.2f}, {z:.2f})",
+            f"Added vertex {mapped_selected}: {class_name_text(vertex.type, capitalize=False)} at ({x:.2f}, {y:.2f}, {z:.2f})",
             "success",
             duration=3000,
         ),
