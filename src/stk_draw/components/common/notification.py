@@ -1,5 +1,6 @@
 from uuid import uuid4
 
+import dash_mantine_components as dmc
 from dash_iconify import DashIconify
 
 COLORS = {"info": "blue", "success": "green", "warning": "yellow", "danger": "red"}
@@ -13,6 +14,18 @@ ICONS = {
 
 def notification_icon(color: str):
     return DashIconify(icon=ICONS[color], width=32)
+
+
+def alert(message: str, color: str = "info"):
+    """Alert with the same colors and icons as the notifications for showing a
+    message in the layout for as long as it applies."""
+    return dmc.Alert(
+        message,
+        icon=notification_icon(color),
+        color=COLORS[color],
+        variant="light",
+        style={"whiteSpace": "pre-line"},
+    )
 
 
 def notify(message: str, color: str = "info", duration: int | float = 6000):
